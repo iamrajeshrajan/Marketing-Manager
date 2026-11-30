@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kashmir Papier-Mâché Reel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=block" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#f4ead7; --gold:#d9ad5b; --gold-2:#f3d48b; --red:#7d1426;
+    --ink:#0e0709; --muted:#c9b99c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(ellipse 80% 60% at 50% 48%, #3a1520 0%, #220d14 45%, #0e0709 100%);
+    font-family:'Inter',sans-serif;color:var(--ivory)}
+  svg#art{position:absolute;inset:0;width:1080px;height:1920px}
+  .t{position:absolute;left:0;right:0;text-align:center;opacity:0;will-change:transform,opacity;padding:0 90px}
+  .serif{font-family:'Cormorant Garamond',serif}
+  .kicker{font-size:30px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .big{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.02}
+  .body{font-size:44px;line-height:1.35;color:var(--ivory);font-weight:400}
+  .body b{color:var(--gold-2);font-weight:600}
+  .gold{color:var(--gold-2)}
+  em{font-style:italic}
+  #dayNum{top:420px;font-size:560px;color:var(--gold-2);font-variant-numeric:lining-nums tabular-nums;
+    text-shadow:0 0 60px rgba(217,173,91,.25)}
+  .chip{display:inline-block;border:2px solid var(--gold);border-radius:999px;padding:18px 46px;
+    font-size:46px;color:var(--ivory);background:rgba(217,173,91,.08)}
+  .chip b{font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--gold-2);font-weight:700;margin-right:14px}
+  .btn{display:inline-block;background:linear-gradient(180deg,#f3d48b,#c8963f);color:#2a0d14;
+    font-weight:700;font-size:44px;letter-spacing:.06em;border-radius:999px;padding:26px 80px;
+    box-shadow:0 10px 40px rgba(217,173,91,.35)}
+  .dots{display:flex;gap:22px;justify-content:center}
+  .dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--gold);display:block}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="boxClip"><rect x="130" y="860" width="820" height="280" rx="140"/></clipPath>
+      <filter id="pulpTex" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .52  0 0 0 0 .48  0 0 0 .55 0" result="c"/>
+        <feComposite in="c" in2="SourceGraphic" operator="in" result="m"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="m"/></feMerge>
+      </filter>
+      <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f7dd97"/><stop offset=".5" stop-color="#d2a145"/><stop offset="1" stop-color="#f3d48b"/>
+      </linearGradient>
+      <linearGradient id="sheenG" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="glossG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+        <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".25"/>
+      </linearGradient>
+      <path id="paisley" d="M0,-70 C45,-70 70,-25 60,20 C50,62 5,82 -25,62 C-55,40 -42,-2 -8,2 C18,5 22,-28 6,-40 C-4,-48 -6,-62 0,-70 Z"/>
+    </defs>
+
+    <!-- frame -->
+    <g id="frame" fill="none" stroke="#d9ad5b">
+      <rect x="40" y="40" width="1000" height="1840" rx="10" stroke-width="2" pathLength="1" class="draw"/>
+      <rect x="56" y="56" width="968" height="1808" rx="6" stroke-width="1" pathLength="1" class="draw" opacity=".6"/>
+    </g>
+
+    <!-- gold dust -->
+    <g id="dust"></g>
+
+    <!-- hook hairline -->
+    <path id="hair" d="M -20 1010 C 280 1010, 470 900, 610 975 S 790 1130, 850 1030 S 800 880, 735 960 S 760 1040, 800 1000"
+          fill="none" stroke="url(#goldG)" stroke-width="3" stroke-linecap="round" pathLength="1"/>
+
+    <!-- day ticks -->
+    <g id="ticks"></g>
+
+    <!-- falling paper scraps -->
+    <g id="scraps"></g>
+
+    <!-- the kalamdan -->
+    <g id="box">
+      <g clip-path="url(#boxClip)">
+        <rect id="pulp" x="130" y="1140" width="820" height="0" fill="#8f877b" filter="url(#pulpTex)"/>
+        <rect id="smooth" x="130" y="860" width="0" height="280" fill="#ece3d1"/>
+        <rect id="red" x="130" y="860" width="0" height="280" fill="#7d1426"/>
+        <rect id="brushEdge" x="0" y="860" width="40" height="280" fill="#9c1f33" opacity="0"/>
+        <g id="motifs"></g>
+        <g id="gilt" fill="none" stroke="url(#goldG)" stroke-linecap="round">
+          <rect x="150" y="880" width="780" height="240" rx="120" stroke-width="6" pathLength="1" class="g"/>
+          <rect x="166" y="896" width="748" height="208" rx="104" stroke-width="2" pathLength="1" class="g"/>
+          <line x1="300" y1="935" x2="780" y2="935" stroke-width="3" pathLength="1" class="g"/>
+        </g>
+        <rect id="gloss" x="130" y="860" width="820" height="280" fill="url(#glossG)" opacity="0"/>
+        <rect id="sheen" x="0" y="840" width="220" height="320" fill="url(#sheenG)" transform="skewX(-20)" opacity="0"/>
+        <rect id="sander" x="0" y="900" width="120" height="200" rx="18" fill="#c9a77a" stroke="#8a6a44" stroke-width="3" opacity="0"/>
+      </g>
+      <rect id="outline" x="130" y="860" width="820" height="280" rx="140" fill="none" stroke="#d9ad5b" stroke-width="4" pathLength="1"/>
+      <line id="lid" x1="270" y1="935" x2="810" y2="935" stroke="#d9ad5b" stroke-width="2" pathLength="1" opacity=".7"/>
+      <g id="sparkles"></g>
+    </g>
+
+    <!-- artist medallion -->
+    <g id="medal" transform="translate(540 820)">
+      <circle r="190" fill="none" stroke="url(#goldG)" stroke-width="4" pathLength="1" class="m"/>
+      <circle r="168" fill="rgba(125,20,38,.55)" stroke="#d9ad5b" stroke-width="1.5" pathLength="1" class="m"/>
+      <g id="rosette"></g>
+      <text id="mono" y="38" text-anchor="middle" font-family="Cormorant Garamond" font-weight="700" font-size="120" fill="url(#goldG)">MAH</text>
+    </g>
+  </svg>
+
+  <!-- TEXT LAYERS -->
+  <div class="t kicker" id="kicker" style="top:230px">Kashmir · Papier-Mâché</div>
+  <div class="t big" id="dayNum">01</div>
+  <div class="t big gold" id="dayLbl" style="top:1000px;font-size:110px;letter-spacing:.04em">days.</div>
+  <div class="t body" id="hook1" style="top:1190px;font-size:54px">To make <em class="serif gold" style="font-size:64px">one</em> papier-mâché box.</div>
+
+  <div class="t big" id="hook2a" style="top:470px;font-size:104px"><em>Its finest lines?</em></div>
+  <div class="t body" id="hook2b" style="top:1220px;font-size:54px">Painted with a brush of<br><b class="serif" style="font-size:88px;font-style:italic">a single cat hair.</b></div>
+
+  <div class="t kicker" id="originK" style="top:330px">The craft</div>
+  <div class="t big gold" id="originT" style="top:400px;font-size:124px"><em>Kār-i-Qalamdāni</em></div>
+  <div class="t body" id="originS" style="top:575px;color:var(--muted);font-size:42px">“pen-case work”</div>
+  <div class="t body" id="originB" style="top:1250px">Carried from <b>Persia</b> to <b>Kashmir</b>,<br>over six centuries ago.</div>
+
+  <div class="t kicker" id="part1" style="top:300px">Part I · Sakhtsazi — the making</div>
+  <div class="t kicker" id="part2" style="top:300px">Part II · Naqashi — the painting</div>
+  <div id="steps"></div>
+  <div class="t" id="dotsWrap" style="top:1560px"><div class="dots" id="dots"></div></div>
+
+  <div class="t kicker" id="artK" style="top:300px">Meet the naqash</div>
+  <div class="t big" id="artN" style="top:1070px;font-size:76px;white-space:nowrap;padding:0 40px"></div>
+  <div class="t body" id="artL1" style="top:1300px"></div>
+  <div class="t body" id="artL2" style="top:1440px;color:var(--muted)"></div>
+
+  <div class="t" id="stat1" style="top:330px"><span class="chip"><b>2–4</b>artisans</span></div>
+  <div class="t" id="stat2" style="top:470px"><span class="chip"><b>up to 20</b>days</span></div>
+  <div class="t" id="stat3" style="top:610px"><span class="chip"><b>1</b>piece</span></div>
+
+  <div class="t big" id="cta1" style="top:340px;font-size:96px"><em>Behind every piece,</em></div>
+  <div class="t big gold" id="cta2" style="top:450px;font-size:120px"><em>many hands.</em></div>
+  <div class="t" id="ctaBtn" style="top:1250px"><span class="btn">FOLLOW</span></div>
+  <div class="t big" id="ctaName" style="top:1390px;font-size:100px">A Hundred Hands</div>
+  <div class="t body" id="ctaSub" style="top:1520px;font-size:38px;color:var(--muted)">for the makers behind India’s crafts</div>
+</div>
+
+<script>
+// ---------- editable content ----------
+const ARTIST = {
+  name: 'Mirza Altaf Hussain Beigh',
+  monogram: 'MAH',
+  line1: '<b>50 years</b> at one bench in<br>Lal Bazar, Srinagar.',
+  line2: 'No machines. Just his hands,<br>and tools he made himself.'
+};
+const STEPS = [
+  ['01','Soak','Waste paper, soaked for days<br>and pounded to pulp.'],
+  ['02','Mould','Pulp pressed over a mould,<br>dried, then cut free.'],
+  ['03','Smooth','Layered with tissue,<br>rubbed glass-smooth.'],
+  ['04','Prime','A ground coat —<br>the blank canvas.'],
+  ['05','Paint','Mineral pigments. Brushes<br>of <b>cat &amp; goat hair</b>.'],
+  ['06','Gild','Gold leaf,<br>laid by hand.'],
+  ['07','Lacquer','Coat after coat, left to dry<br>naturally. <b>No heat.</b>'],
+];
+const STEP_T0 = 14, STEP_LEN = 4;   // step i spans 14+4i .. 18+4i
+const DURATION = 58;
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const clamp = (v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg = (t,a,b)=>clamp((t-a)/(b-a));
+const eo = x=>1-Math.pow(1-x,3);
+const eio = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back = x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function show(el,t,a,b,{inD=.6,outD=.45,dy=40,scale=0}={}){
+  const i=eo(seg(t,a,a+inD)), o=eio(seg(t,b-outD,b));
+  const op = (t<a||t>b)?0:Math.min(i,1-o);
+  el.style.opacity=op;
+  const s = scale? (1-scale*(1-i)) : 1;
+  el.style.transform=`translateY(${(1-i)*dy - o*dy*.5}px) scale(${s})`;
+  return op;
+}
+function draw(el,p){el.setAttribute('stroke-dasharray','1 1');el.setAttribute('stroke-dashoffset',String(1-p));}
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+
+// ---------- build ----------
+$('artN').textContent = ARTIST.name;
+$('artL1').innerHTML = ARTIST.line1;
+$('artL2').innerHTML = ARTIST.line2;
+$('mono').textContent = ARTIST.monogram;
+
+const stepEls = STEPS.map(([n,name,body])=>{
+  const h=document.createElement('div');h.className='t';h.style.top='360px';
+  h.innerHTML=`<div class="big" style="font-size:150px"><span class="gold" style="font-size:70px;vertical-align:top;margin-right:18px;font-style:italic">${n}</span>${name}</div>`;
+  const b=document.createElement('div');b.className='t body';b.style.top='1260px';b.innerHTML=body;
+  $('steps').append(h,b);return[h,b];
+});
+const dotEls = STEPS.map(()=>{const d=document.createElement('i');$('dots').appendChild(d);return d});
+
+// day ticks
+const ticks=[];for(let i=0;i<20;i++){ticks.push(el('rect',{x:180+i*37,y:1130,width:22,height:6,rx:3,fill:'#d9ad5b',opacity:.18},$('ticks')))}
+
+// dust
+const R=rng(7);const dust=[];
+for(let i=0;i<46;i++){dust.push({x:R()*1080,y:R()*1920,r:1+R()*2.6,s:8+R()*22,ph:R()*6.28,e:el('circle',{r:1,fill:'#f3d48b'},$('dust'))})}
+
+// scraps
+const R2=rng(19);const scraps=[];
+for(let i=0;i<22;i++){scraps.push({x:200+R2()*680,d:R2()*2.4,rot:R2()*360,vr:(R2()-.5)*300,w:26+R2()*34,h:18+R2()*22,
+  e:el('rect',{x:0,y:0,width:1,height:1,fill:R2()>.5?'#e9e2d3':'#cfc6b4',stroke:'#9b9282','stroke-width':1},$('scraps'))})}
+scraps.forEach(s=>{s.e.setAttribute('width',s.w);s.e.setAttribute('height',s.h);s.e.setAttribute('x',-s.w/2);s.e.setAttribute('y',-s.h/2)});
+
+// motifs (painted)
+const M=$('motifs');const motifs=[];
+function paisley(x,y,rot,sc,fill,inner,delay){
+  const g=el('g',{transform:`translate(${x} ${y}) rotate(${rot}) scale(${sc})`},M);
+  const a=el('use',{href:'#paisley',fill,'fill-opacity':0},g);
+  const s=el('path',{d:document.getElementById('paisley').getAttribute('d'),fill:'none',stroke:'#f4ead7','stroke-width':3/sc,pathLength:1},g);
+  const i=el('path',{d:document.getElementById('paisley').getAttribute('d'),fill:inner,'fill-opacity':0,stroke:'#f4ead7','stroke-width':2/sc,pathLength:1,transform:'translate(-6 8) scale(.55)'},g);
+  const dot=el('circle',{cx:-10,cy:30,r:9,fill:'#d9ad5b',opacity:0},g);
+  motifs.push({fills:[a,i],strokes:[s,i],dots:[dot],delay});
+}
+function flower(x,y,sc,petal,center,delay){
+  const g=el('g',{transform:`translate(${x} ${y}) scale(${sc})`},M);const fills=[],strokes=[];
+  for(let k=0;k<6;k++){const p=el('ellipse',{cx:0,cy:-24,rx:12,ry:24,fill:petal,'fill-opacity':0,stroke:'#f4ead7','stroke-width':2/sc,pathLength:1,transform:`rotate(${k*60})`},g);fills.push(p);strokes.push(p)}
+  const c=el('circle',{r:10,fill:center,opacity:0},g);
+  motifs.push({fills,strokes,dots:[c],delay});
+}
+// vines
+function vine(y,delay){
+  let d=`M150 ${y}`;for(let x=150;x<930;x+=60){d+=` Q ${x+30} ${y+(((x-150)/60)%2?14:-14)} ${x+60} ${y}`}
+  const p=el('path',{d,fill:'none',stroke:'#7fb069','stroke-width':3,pathLength:1},M);
+  motifs.push({fills:[],strokes:[p],dots:[],delay});
+}
+vine(1088,.0);
+paisley(330,1000,-20,1.05,'#2f7f86','#c9566b',.15);
+paisley(750,1000,200,1.05,'#2f7f86','#c9566b',.25);
+flower(540,1005,1.9,'#f2e6c9','#d9ad5b',.05);
+flower(215,990,.8,'#c9566b','#d9ad5b',.45);flower(865,1010,.8,'#c9566b','#d9ad5b',.5);
+flower(450,1080,.6,'#7fb069','#f2e6c9',.6);flower(630,1080,.6,'#7fb069','#f2e6c9',.62);
+flower(440,925,.55,'#f2e6c9','#c9566b',.7);flower(640,925,.55,'#f2e6c9','#c9566b',.72);
+
+// sparkles
+const R3=rng(33);const sparks=[];
+for(let i=0;i<18;i++){const g=el('g',{},$('sparkles'));el('path',{d:'M0,-14 L3,-3 L14,0 L3,3 L0,14 L-3,3 L-14,0 L-3,-3Z',fill:'#fff3cf'},g);
+  sparks.push({x:170+R3()*740,y:880+R3()*240,ph:R3(),g})}
+
+// rosette
+for(let k=0;k<12;k++){el('ellipse',{cx:0,cy:-140,rx:10,ry:22,fill:'none',stroke:'#d9ad5b','stroke-width':2,pathLength:1,transform:`rotate(${k*30})`,class:'m'},$('rosette'))}
+
+// ---------- render ----------
+function render(t){
+  // frame
+  document.querySelectorAll('#frame .draw').forEach(r=>draw(r,eio(seg(t,0,1.6))));
+  $('frame').style.opacity = .55;
+
+  // dust
+  dust.forEach(d=>{const y=(d.y - t*d.s + 1920*4)%1920;d.e.setAttribute('cx',d.x+Math.sin(t*.6+d.ph)*14);d.e.setAttribute('cy',y);d.e.setAttribute('r',d.r);
+    d.e.setAttribute('opacity',(.15+.25*(.5+.5*Math.sin(t*1.3+d.ph)))*seg(t,0,1.5))});
+
+  // HOOK
+  show($('kicker'),t,.2,9,{dy:20});
+  const n = Math.max(1,Math.round(1+19*eio(seg(t,.4,3.6))));
+  $('dayNum').textContent = String(n).padStart(2,'0');
+  show($('dayNum'),t,.2,4.6,{scale:.12,dy:0});
+  show($('dayLbl'),t,.6,4.6);
+  show($('hook1'),t,1.3,4.6);
+  const tickOn = show({style:{}},t,.2,4.6);
+  ticks.forEach((k,i)=>{k.setAttribute('opacity', (i<n? .95 : .18)*Math.max(0,(t<4.6? Math.min(1,seg(t,.2,.8)) : 1-seg(t,4.15,4.6))) )});
+  // dayNum punch on reaching 20
+  if(t>3.6&&t<4.6){const p=seg(t,3.6,3.95);$('dayNum').style.transform+=` scale(${1+.08*Math.sin(p*Math.PI)})`;}
+
+  show($('hook2a'),t,4.9,9);
+  show($('hook2b'),t,5.8,9);
+  const hp=eio(seg(t,5.6,8.0)), ho=1-seg(t,8.6,9.1);
+  draw($('hair'),hp);$('hair').style.opacity=(t>5.5&&t<9.1)?ho:0;
+
+  // ORIGIN
+  show($('originK'),t,9.3,14,{dy:20});
+  show($('originT'),t,9.4,14,{scale:.06});
+  show($('originS'),t,9.9,14);
+  show($('originB'),t,10.4,14);
+
+  // PARTS + STEPS
+  show($('part1'),t,14,30,{dy:20});
+  show($('part2'),t,30,42,{dy:20});
+  stepEls.forEach(([h,b],i)=>{const a=STEP_T0+i*STEP_LEN;show(h,t,a+.05,a+STEP_LEN,{scale:.05});show(b,t,a+.3,a+STEP_LEN)});
+  show($('dotsWrap'),t,14,42,{dy:10});
+  const cur=Math.floor((t-STEP_T0)/STEP_LEN);
+  dotEls.forEach((d,i)=>{d.style.background=i<=cur?'#d9ad5b':'transparent';d.style.transform=`scale(${i===cur?1.35:1})`});
+
+  // BOX visibility & transform
+  let boxOp = 0;
+  if(t>=10&&t<42.6) boxOp = t<42 ? 1 : 1-seg(t,42,42.6);
+  if(t>=49.8) boxOp = eo(seg(t,49.8,50.6));
+  if(t>=53.5) boxOp = 1-.6*eio(seg(t,53.5,54.3));
+  $('box').style.opacity=boxOp;
+  const bs = t>=49.8 ? .88 + .12*(1-eo(seg(t,49.8,50.8))) : 1;
+  const by = t>=49.8 ? 0 : 0;
+  $('box').setAttribute('transform',`translate(${540*(1-bs)} ${1000*(1-bs)+by}) scale(${bs})`);
+
+  draw($('outline'),eio(seg(t,10.2,12.8)));
+  draw($('lid'),eio(seg(t,11.6,13.2)));
+  $('lid').style.opacity = .7*(1-seg(t,34.3,35));
+
+  // scraps (soak)
+  scraps.forEach(s=>{const p=seg(t,14.2+s.d,16.6+s.d);const y=520+p*p*480;
+    const op = (p>0&&p<1)? Math.min(1,p*6)*(1-seg(p,.75,1)) : 0;
+    s.e.setAttribute('transform',`translate(${s.x} ${y}) rotate(${s.rot+s.vr*p})`);s.e.setAttribute('opacity',op)});
+
+  // pulp rising (soak -> mould)
+  const pp=eio(seg(t,15.6,21.2));$('pulp').setAttribute('y',1140-280*pp);$('pulp').setAttribute('height',280*pp);
+  // smooth sweep
+  const sp=eio(seg(t,22.6,25.6));$('smooth').setAttribute('width',820*sp);
+  const sx=130+820*sp-60;$('sander').setAttribute('x',sx);$('sander').setAttribute('y',900+Math.sin(t*22)*40);
+  $('sander').setAttribute('opacity',(t>22.4&&t<25.9)?Math.min(seg(t,22.4,22.7),1-seg(t,25.6,25.9)):0);
+  // red prime wipe
+  const rp=eio(seg(t,26.5,29.4));$('red').setAttribute('width',820*rp);
+  $('brushEdge').setAttribute('x',130+820*rp-20);$('brushEdge').setAttribute('opacity',(rp>0&&rp<1)?.9:0);
+
+  // paint
+  motifs.forEach(m=>{const a=30.3+m.delay*2;const s=eio(seg(t,a,a+1.6));const f=eo(seg(t,a+1.2,a+2.2));
+    m.strokes.forEach(e=>draw(e,s));m.fills.forEach(e=>e.setAttribute('fill-opacity',f));m.dots.forEach(e=>e.setAttribute('opacity',f))});
+  // gild
+  document.querySelectorAll('#gilt .g').forEach((g,i)=>draw(g,eio(seg(t,34.3+i*.35,36.8+i*.35))));
+  sparks.forEach(s=>{const ph=((t*.9+s.ph)%1);const on=seg(t,35,35.6)*(1-seg(t,41.8,42.2)) + (t>50?seg(t,50.4,51):0);
+    const k=Math.sin(ph*Math.PI);s.g.setAttribute('transform',`translate(${s.x} ${s.y}) scale(${k*.9}) rotate(${t*90})`);s.g.setAttribute('opacity',on*k)});
+  // lacquer
+  $('gloss').setAttribute('opacity',.9*eo(seg(t,38.5,41)));
+  let sh=-1, shOp=0;
+  if(t>38.4&&t<40.4){sh=seg(t,38.4,40.4);shOp=1}
+  else if(t>40.2&&t<41.9){sh=seg(t,40.2,41.9);shOp=.8}
+  else if(t>51&&t<53){sh=seg(t,51,53);shOp=.8}
+  else if(t>55&&t<57){sh=seg(t,55,57);shOp=.6}
+  $('sheen').setAttribute('x',-100+eio(Math.max(sh,0))*1500);$('sheen').setAttribute('opacity',shOp);
+
+  // ARTIST
+  show($('artK'),t,42.4,50,{dy:20});
+  const mOp=show({style:{}},t,42.5,50);
+  $('medal').style.opacity=mOp;
+  document.querySelectorAll('#medal .m').forEach((c,i)=>draw(c,eio(seg(t,42.5+i*.12,44.6+i*.12))));
+  $('mono').style.opacity=eo(seg(t,43.6,44.6));
+  $('rosette').setAttribute('transform',`rotate(${t*6})`);
+  show($('artN'),t,43.2,50,{scale:.05});
+  show($('artL1'),t,44.4,50);
+  show($('artL2'),t,46.4,50);
+
+  // RECAP
+  show($('stat1'),t,50.2,53.6,{scale:.25,dy:0,inD:.45});
+  show($('stat2'),t,50.7,53.6,{scale:.25,dy:0,inD:.45});
+  show($('stat3'),t,51.2,53.6,{scale:.25,dy:0,inD:.45});
+
+  // CTA
+  show($('cta1'),t,53.7,DURATION+1);
+  show($('cta2'),t,54.2,DURATION+1,{scale:.06});
+  show($('ctaBtn'),t,55.0,DURATION+1,{dy:0,scale:.3});
+  if(t>56){const p=(t-56)%1.2/1.2;$('ctaBtn').style.transform=`scale(${1+.05*Math.sin(p*Math.PI)})`}
+  show($('ctaName'),t,55.3,DURATION+1);
+  show($('ctaSub'),t,55.8,DURATION+1);
+}
+window.render=render;window.DURATION=DURATION;
+// live preview when opened in a browser
+if(!/[?&]capture/.test(location.search)){
+  const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();
+}
+</script>
+</body>
+</html>
